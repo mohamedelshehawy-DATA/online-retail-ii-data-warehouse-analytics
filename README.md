@@ -60,10 +60,7 @@ To open the report, extract the PBIP archive and open `dwh retail.pbip` in Power
 
 The screenshot below shows the **Executive Overview** page, including the headline KPIs, monthly merchandise sales trend, sales composition, and cancellation context.
 
-![Online Retail II — Executive Overview dashboard](powerbi/screenshots/executive-overview.webp)
-
-
-### Product Performance
+![Online Retail II — Executive Overview](powerbi/executive-overview.jpg)
 
 ![Online Retail II — Product Performance](powerbi/screenshots/product-performance.svg)
 
