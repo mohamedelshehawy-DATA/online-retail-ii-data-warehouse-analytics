@@ -56,20 +56,17 @@ SQL views were developed for KPI summaries and monthly, product, customer, and c
 .
 ├── README.md
 ├── python/
-│   └── # Python exploration and preparation scripts/notebooks
+│   ├── 01_data_exploration.py
+│   └── requirements.txt
 ├── sql/
-│   ├── bronze/
-│   ├── silver/
-│   ├── gold/
-│   └── views/
+│   └── README.md
 ├── powerbi/
-│   ├── report/
-│   └── screenshots/
+│   └── README.md
 └── docs/
-    └── data_dictionary_and_decisions.md
+    └── data-quality-decisions.md
 ```
 
-> The folders above describe the intended organization. Project scripts, SQL files, Power BI project files, and screenshots will be added in subsequent commits after review.
+The repository currently contains the project overview, a reusable Python profiling script, and technical documentation. The Power BI PBIP source files and reviewed SQL deployment scripts are the next artifacts to add. The raw workbook and local database/cache files are intentionally excluded.
 
 ## Data source
 
@@ -85,7 +82,7 @@ Do not commit passwords, access tokens, local machine configuration, private cus
 
 ## Project status
 
-The end-to-end workflow and analytical model have been developed. Repository contents will be expanded with reviewed Python, SQL, and Power BI artifacts. Dashboard screenshots and final business insights will be added after visual validation.
+The end-to-end workflow and analytical model have been developed. The repository is being populated in reviewed stages. The Power BI report should be opened and visually validated in Power BI Desktop before screenshots or final business insights are treated as final deliverables.
 
 ## Tools
 
