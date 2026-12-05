@@ -1,47 +1,33 @@
-# SQL Server Data Warehouse
+# SQL Server — Data Warehouse & Analytics
 
-Database: `OnlineRetailDW`
+Database used during development: `OnlineRetailDW`.
 
-The warehouse follows a layered architecture and dimensional model.
+The warehouse follows a layered architecture:
 
-## Layers
+- **Bronze:** original source rows, including source sheet and source row metadata.
+- **Silver:** cleaned and standardized rows, deduplicated under the documented exact-row policy, with missing-value flags, transaction classification, and line amount.
+- **Gold:** dimensional model for analytical reporting.
 
-### Bronze
-- Stores the original source records.
-- Retains source sheet and source row metadata for traceability.
-- Raw source row count: **1,067,371**.
+## Gold Star Schema
 
-### Silver
-- Applies exact-row deduplication according to the documented policy.
-- Preserves missing Customer IDs and maps them downstream to an Unknown member.
-- Replaces missing descriptions with `Unknown` while retaining a missing-description flag.
-- Adds transaction classification and line amount.
-- Clean row count: **1,033,036**.
+The fact table is `gold.FactRetailTransaction`, related to:
 
-### Gold
-The reporting model is a Star Schema centered on `gold.FactRetailTransaction`.
+- `gold.DimProduct`
+- `gold.DimCustomer`
+- `gold.DimDate`
+- `gold.DimCountry`
+- `gold.DimTransactionCategory`
 
-| Table | Role | Rows |
-|---|---|---:|
-| `gold.FactRetailTransaction` | Fact | 1,033,036 |
-| `gold.DimProduct` | Dimension | 5,131 |
-| `gold.DimCustomer` | Dimension | 5,943 |
-| `gold.DimDate` | Dimension | 740 |
-| `gold.DimCountry` | Dimension | 44 |
-| `gold.DimTransactionCategory` | Dimension | 6 |
+## Analysis developed
 
-## SQL analysis views
+SQL analysis covered the overall KPI summary, monthly sales and growth, year-over-year performance, product performance, customer performance, and country performance.
 
-Analytical views developed for:
-- Overall KPI summary
-- Monthly sales and growth
-- Year-over-year performance
-- Product performance
-- Customer performance
-- Country performance
+## Available SQL asset
 
-## Deployment notes
+[`validation_checks.sql`](validation_checks.sql) contains read-only checks for Gold row counts, unresolved dimension keys, transaction-category distribution, and date coverage. Run it after the Gold layer has been loaded.
 
-The SQL scripts for the OnlineRetailDW implementation are not yet included in this repository. They will be added after the original project scripts are gathered and reviewed. An available SQL export in the working files referenced a different Olist/EcommerceDW project and was intentionally excluded.
+## Deployment status
 
-The original development database is named `OnlineRetailDW`. Configure your own SQL Server instance and database before running deployment scripts. Do not commit credentials or machine-specific connection strings.
+The original OnlineRetailDW build scripts and view definitions have not yet been added to this repository. A SQL export available in the working files belonged to a different Olist / EcommerceDW project and was deliberately excluded. Only SQL assets verified as belonging to this project will be committed.
+
+The development database used a local SQL Server instance. Configure your own server and database before running scripts. Never commit credentials or machine-specific connection details.
