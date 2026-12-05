@@ -62,6 +62,15 @@ The screenshot below shows the **Executive Overview** page, including the headli
 
 ![Online Retail II — Executive Overview dashboard](powerbi/screenshots/executive-overview.webp)
 
+
+### Product Performance
+
+![Online Retail II — Product Performance](powerbi/screenshots/product-performance.svg)
+
+### Customer & Country Analysis
+
+![Online Retail II — Customer & Country Analysis](powerbi/screenshots/customer-country-analysis.svg)
+
 ## Data quality decisions and business definitions
 
 Detailed transformation decisions are documented in [`docs/data-quality-decisions.md`](docs/data-quality-decisions.md). Key points include:
