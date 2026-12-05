@@ -1,89 +1,98 @@
-# Online Retail II — Data Warehouse & Analytics
+# Online Retail II — End-to-End Data Warehouse & Analytics
 
-An end-to-end retail analytics project built with **Python, SQL Server, and Power BI**. The project follows the data journey from raw transaction files through data preparation and dimensional modeling to business-facing reporting.
+An end-to-end retail analytics portfolio project built with **Python, Microsoft SQL Server, and Power BI**. The work follows the dataset from initial exploration and data-quality assessment through a layered warehouse and Star Schema to an interactive Power BI report.
 
-## Project at a glance
+## Technology stack
 
-| Layer / Stage | Main technology | Purpose |
-|---|---|---|
-| Data exploration & preparation | Python (Pandas) | Inspect source data, profile data quality, investigate duplicates and missing values, and prepare clean transaction data |
-| Data warehouse & analytics | Microsoft SQL Server | Implement Bronze, Silver, and Gold layers, build a Star Schema, and create SQL views for analysis |
-| BI & reporting | Power BI (DAX) | Build the semantic model, define business measures, and present interactive analytical pages |
+| Tool | How it was used |
+|---|---|
+| **Python (Pandas)** | Read and combine the two Excel worksheets, profile data quality, investigate missing values and duplicates, and support data preparation |
+| **Microsoft SQL Server (T-SQL)** | Implement Bronze, Silver, and Gold layers, dimensional modeling, fact/dimension relationships, validation checks, and analytical views |
+| **Power BI (DAX)** | Build the semantic model, define business measures, and create report pages for executive, product, customer, and country analysis |
 
 ## Dataset
 
-The project uses the **Online Retail II** dataset, containing transaction records from December 2009 to December 2011.
-
-The combined source contains **1,067,371 rows** across two source sheets. The analysis preserves the source's limitations and distinguishes candidate cancellations/adjustments from confirmed returns.
+The project uses the Online Retail II dataset, containing two worksheets: `Year 2009-2010` and `Year 2010-2011`. The combined raw source contains **1,067,371 rows** and covers **December 1, 2009 through December 9, 2011**. The workbook is not committed; obtain it from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii) and provide its path locally.
 
 ## Project journey
 
-### 1. Python — Data Exploration & Preparation
-- Loaded and combined the two Excel source sheets.
-- Profiled the dataset, data types, missing values, and duplicate records.
-- Investigated overlap between the source sheets and documented the duplicate-removal policy.
-- Prepared cleaned data while preserving important business and data-quality flags.
+### 1. Python — Data exploration and quality profiling
 
-### 2. SQL Server — Data Warehouse
-Implemented a layered warehouse:
-- **Bronze:** original source records retained for traceability.
-- **Silver:** cleaned and standardized transaction data.
-- **Gold:** dimensional model for analytical reporting.
+- Loaded the two source sheets and combined them for profiling.
+- Reviewed data types, missing values, distinct identifiers, invoice dates, and duplicate records.
+- Audited exact records shared by the two overlapping worksheets.
+- Produced repeatable CSV summaries without modifying the source workbook.
 
-The Gold layer uses a Star Schema with a transaction fact table and supporting dimensions for Product, Customer, Date, Country, and Transaction Category.
+Run the Python profiler from the repository root:
 
-SQL views were developed for KPI summaries and monthly, product, customer, and country analysis.
+```bash
+pip install -r python/requirements.txt
+python python/01_data_exploration.py --input path/to/online_retail_II.xlsx
+```
 
-### 3. Power BI — Semantic Model & Dashboard
-- Connected Power BI to the Gold warehouse tables.
-- Defined DAX measures for merchandise sales, orders, sold quantity, average order value, cancellation candidates, and time-based comparisons.
-- Designed report pages for:
-  - Executive Overview
-  - Product Performance
-  - Customer & Country Analysis
+The script writes `sheet_profile.csv`, `column_quality.csv`, and `exact_duplicate_audit.csv` to `outputs/data_quality/`.
 
-## Important analytical definitions
+### 2. SQL Server — Layered data warehouse
 
-- **Gross Merchandise Sales** refers to merchandise sales before cancellation candidates.
-- **Net Merchandise Sales Candidate** subtracts cancellation candidate amounts from gross merchandise sales.
-- Cancellation metrics are **candidate indicators**, not confirmed return rates. The source does not provide a reliable original-invoice reference for every cancellation.
-- Customer metrics that use identified customers exclude rows with missing Customer IDs.
-- The source ends on **December 9, 2011**, so December 2011 is a partial month and should not be compared as a complete month.
+The database is named `OnlineRetailDW` and follows a Bronze/Silver/Gold structure:
+
+- **Bronze:** original source records are retained for traceability.
+- **Silver:** exact duplicate rows are removed under the documented project policy; missing descriptions are flagged; missing Customer IDs are retained; transaction categories and line amounts are added.
+- **Gold:** a Star Schema supports reporting, with `gold.FactRetailTransaction` and dimensions for Product, Customer, Date, Country, and Transaction Category.
+
+The repository includes read-only SQL validation checks for row counts, foreign-key coverage, transaction-category distribution, and date coverage. The original database build scripts and analytical view definitions are not included yet; only SQL assets verified as belonging to this project are published.
+
+### 3. Power BI — Semantic model, DAX, and reporting
+
+The Power BI project is included as a PBIP source package under `powerbi/OnlineRetailDW_PBIP_Project.zip`. It contains the PBIR report definition and TMDL semantic model.
+
+The report has three pages and 51 visuals:
+
+1. **Executive Overview** — KPI cards, monthly trend, growth indicators, and cancellation-candidate context.
+2. **Product Performance** — product sales, volume, contribution, and cancellation-candidate analysis.
+3. **Customer & Country Analysis** — identified-customer and country performance.
+
+The semantic model contains 24 DAX measures covering merchandise sales, orders, quantities, AOV, cancellation candidates, MoM/YoY comparisons, contribution, shipping/service, adjustments, and Top 10 rankings.
+
+To open the report, extract the PBIP archive and open `dwh retail.pbip` in Power BI Desktop. Replace `YOUR_SQL_SERVER_INSTANCE` in the model's Power Query source with the SQL Server instance available in your environment, then refresh. The PBIP package excludes local cache and machine-specific settings.
+
+## Data quality decisions and business definitions
+
+Detailed transformation decisions are documented in [`docs/data-quality-decisions.md`](docs/data-quality-decisions.md). Key points include:
+
+- Bronze preserves the original rows; Silver applies exact-row deduplication using all eight source columns. Since the source has no stable invoice-line ID, identical repeated rows cannot always be proven erroneous.
+- Missing Customer IDs are retained and mapped to an Unknown customer member; no identities are fabricated.
+- Missing descriptions are represented as `Unknown` in Silver with a separate missing-description flag.
+- Invoice and StockCode are identifiers, not numeric measures. Original StockCode values are retained while a normalized product identity is used for matching.
+- Cancellation metrics are **candidate indicators, not confirmed return rates**, because the source lacks a reliable original-invoice reference for every cancellation.
+- December 2011 is a partial month because the source ends on December 9, 2011.
 
 ## Repository structure
 
 ```text
 .
 ├── README.md
+├── docs/
+│   ├── data-quality-decisions.md
+│   └── project-architecture.md
 ├── python/
 │   ├── 01_data_exploration.py
+│   ├── README.md
 │   └── requirements.txt
 ├── sql/
-│   └── README.md
-├── powerbi/
-│   └── README.md
-└── docs/
-    └── data-quality-decisions.md
+│   ├── README.md
+│   └── validation_checks.sql
+└── powerbi/
+    ├── README.md
+    └── OnlineRetailDW_PBIP_Project.zip
 ```
 
-The repository currently contains the project overview, a reusable Python profiling script, and technical documentation. The Power BI PBIP source files and reviewed SQL deployment scripts are the next artifacts to add. The raw workbook and local database/cache files are intentionally excluded.
+## Reproducibility and privacy
 
-## Data source
-
-Online Retail II — UCI Machine Learning Repository / Kaggle distribution.
-
-Please obtain the dataset from its original publisher or authorized distribution. The raw workbook is not included in this repository.
-
-## Reproducibility & configuration
-
-The SQL Server connection used during development points to a local database named `OnlineRetailDW`. Update server/database connection settings to match your environment.
-
-Do not commit passwords, access tokens, local machine configuration, private customer data, or other secrets.
+The SQL Server database used during development was local. Update the SQL Server instance name before refreshing Power BI. The raw workbook, local database files, cache files, credentials, and machine-specific settings are intentionally excluded.
 
 ## Project status
 
-The end-to-end workflow and analytical model have been developed. The repository is being populated in reviewed stages. The Power BI report should be opened and visually validated in Power BI Desktop before screenshots or final business insights are treated as final deliverables.
+The repository includes Python profiling code, data-quality and architecture documentation, read-only SQL validation checks, and the Power BI PBIP source package. The SQL warehouse build scripts and analytical view definitions still need to be exported from the development database and reviewed before publishing. Power BI visuals should be visually validated in Power BI Desktop in the target environment.
 
-## Tools
-
-**Python · Pandas · Microsoft SQL Server · T-SQL · Data Warehousing · Star Schema · Power BI · DAX**
+**Tools:** Python · Pandas · SQL Server · T-SQL · Data Warehousing · Star Schema · Power BI · DAX
