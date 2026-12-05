@@ -56,6 +56,12 @@ The semantic model contains 24 DAX measures covering merchandise sales, orders, 
 
 To open the report, extract the PBIP archive and open `dwh retail.pbip` in Power BI Desktop. Replace `YOUR_SQL_SERVER_INSTANCE` in the model's Power Query source with the SQL Server instance available in your environment, then refresh. The PBIP package excludes local cache and machine-specific settings.
 
+## Dashboard preview
+
+The screenshot below shows the **Executive Overview** page, including the headline KPIs, monthly merchandise sales trend, sales composition, and cancellation context.
+
+![Online Retail II — Executive Overview dashboard](powerbi/screenshots/executive-overview.webp)
+
 ## Data quality decisions and business definitions
 
 Detailed transformation decisions are documented in [`docs/data-quality-decisions.md`](docs/data-quality-decisions.md). Key points include:
