@@ -169,3 +169,8 @@ The SQL analytics patches in [`sql/improvements/`](sql/improvements/) align mont
 ### Customer and Country KPI alignment
 
 The deployment order, validation evidence, and remaining limitations are recorded in [`sql/improvements/README.md`](sql/improvements/README.md).
+
+
+### Bronze-to-Silver ETL discovery
+
+Before publishing a repeatable Bronze-to-Silver load, run the read-only [transformation profiler](sql/diagnostics/01_profile_bronze_silver_transformation.sql). It measures source-lineage retention, duplicate patterns, missing-description handling, transaction-category rules, and LineAmount consistency. It does not modify the database.
