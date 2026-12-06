@@ -71,3 +71,18 @@ The two SVG files are portfolio previews, not live Power BI report exports.
 5. Update README counts and screenshots from the final exported PBIP package.
 
 Until those steps are complete, the repository should be described as a documented project with validation assets and dashboard previews—not as a one-click reproducible warehouse deployment.
+
+
+## 6. SQL analytics patch validation evidence
+
+The project owner subsequently ran the reporting-view patches against the existing `OnlineRetailDW` database and shared these SSMS outputs:
+
+- Direct merchandise sales and the aligned aggregate view both returned **19,689,901.3270**, with a difference of **0.0000**.
+- Sales orders matched at **39,583**.
+- Known sales customers matched at **5,862**.
+- Sold quantity matched at **11,188,701**.
+- Merchandise cancellation amount candidate matched at **988,234.5300**, with a difference of **0.0000**.
+- Customer Performance and Country Performance symmetric `EXCEPT` comparisons each returned **0 rows in both directions**.
+- Month-spine validation returned **25 actual months**, **25 expected months**, and **0 missing months**, spanning **2009-12-01** to **2011-12-01**.
+
+These results provide reconciliation evidence for the existing development database. They are not proof of a clean-install rebuild. The separate MoM edge-case validation result has not yet been captured in the evidence supplied for this audit. The Bronze-to-Silver transformation and fully reproducible ETL pipeline remain open work.
