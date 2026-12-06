@@ -85,9 +85,10 @@ MonthSpine AS
         B.[SourceEndDate]
     FROM CalendarMonths AS CM
     CROSS JOIN SourceBounds AS B
-    WHERE CM.[MonthStart] <= DATEFROMPARTS(
-        YEAR(B.[SourceEndDate]), MONTH(B.[SourceEndDate]), 1
-    )
+    WHERE EOMONTH(CM.[MonthStart]) >= B.[SourceStartDate]
+      AND CM.[MonthStart] <= DATEFROMPARTS(
+          YEAR(B.[SourceEndDate]), MONTH(B.[SourceEndDate]), 1
+      )
 ),
 MonthlyBase AS
 (
@@ -99,7 +100,7 @@ MonthlyBase AS
         COALESCE(M.[KnownCustomers], 0) AS [KnownCustomers],
         COALESCE(M.[UnitsSold], CONVERT(BIGINT, 0)) AS [UnitsSold],
         COALESCE(M.[SalesAmount], CONVERT(DECIMAL(38,4), 0)) AS [SalesAmount],
-        COALESCE(M.[AverageOrderValue], CONVERT(DECIMAL(19,2), 0)) AS [AverageOrderValue],
+        M.[AverageOrderValue] AS [AverageOrderValue],
         MS.[MonthStart],
         MS.[MonthEnd],
         CASE
