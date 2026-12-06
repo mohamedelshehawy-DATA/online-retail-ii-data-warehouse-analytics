@@ -72,3 +72,8 @@ A first non-destructive patch is available in [`improvements/`](improvements/):
 - [`02_validate_merchandise_sales_and_mom.sql`](improvements/02_validate_merchandise_sales_and_mom.sql) checks total reconciliation, month continuity, and invalid growth rows.
 
 The patch changes only the definitions of `gold.vw_MonthlySales` and `gold.vw_MonthlySalesGrowth`. It does not change fact or dimension data. Test it against a restored copy of `OnlineRetailDW` before applying it to your working database.
+
+
+## SQL analytics improvements
+
+See [`improvements/README.md`](improvements/README.md) for the targeted reporting fixes and deployment order. All patches replace Gold view definitions only and should be tested on a restored database copy first.
