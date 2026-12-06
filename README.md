@@ -138,6 +138,10 @@ Detailed decisions are documented in [`docs/data-quality-decisions.md`](docs/dat
 │   ├── README.md
 │   ├── OnlineRetailDW_Deployment_Kit.zip
 │   ├── validation_checks.sql
+│   ├── etl/
+│   │   ├── 01_bronze_to_silver_etl.sql
+│   │   ├── 02_validate_bronze_silver_etl.sql
+│   │   └── README.md
 │   └── improvements/
 │       ├── 01_align_merchandise_sales_and_fix_mom.sql
 │       ├── 02_validate_merchandise_sales_and_mom.sql
@@ -171,6 +175,6 @@ The SQL analytics patches in [`sql/improvements/`](sql/improvements/) align mont
 The deployment order, validation evidence, and remaining limitations are recorded in [`sql/improvements/README.md`](sql/improvements/README.md).
 
 
-### Bronze-to-Silver ETL discovery
+### Bronze-to-Silver ETL diagnostics
 
-Before publishing a repeatable Bronze-to-Silver load, run the read-only [transformation profiler](sql/diagnostics/01_profile_bronze_silver_transformation.sql). It measures source-lineage retention, duplicate patterns, missing-description handling, transaction-category rules, and LineAmount consistency. It does not modify the database.
+The read-only [transformation profiler](sql/diagnostics/01_profile_bronze_silver_transformation.sql) measures source-lineage retention, duplicate patterns, missing-description handling, transaction-category rules, and LineAmount consistency. It does not modify the database. The repeatable load is published separately in [`sql/etl/`](sql/etl/README.md).
