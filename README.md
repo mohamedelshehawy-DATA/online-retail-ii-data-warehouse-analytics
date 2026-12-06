@@ -65,7 +65,7 @@ Row counts observed in the development database:
 | `gold.DimCountry` | 44 (includes Unknown) |
 | `gold.DimTransactionCategory` | 6 |
 
-The repository currently contains read-only validation queries in [`sql/validation_checks.sql`](sql/validation_checks.sql). The original development SQL scripts have been reviewed, but they are **not yet published as a clean, one-click build**: they rely on pre-existing import/Silver objects, mix earlier `stg/dw` objects with `bronze/silver/gold`, and include a duplicate definition of one analytical view. See [the reproducibility audit](docs/reproducibility-audit.md) before attempting to rebuild the database.
+The repository contains read-only validation queries in [`sql/validation_checks.sql`](sql/validation_checks.sql) and a [schema-only SQL deployment kit](sql/OnlineRetailDW_Deployment_Kit.zip). The kit creates the database, six schemas, twelve exported tables, and seven analytical views in order. It creates empty structures only: it does **not** load data or provide the complete Bronze-to-Silver ETL pipeline. The historical development scripts still rely on pre-populated import/Silver objects and should not be treated as a clean-install ETL sequence. See [the reproducibility audit](docs/reproducibility-audit.md).
 
 ### 3. Power BI — Semantic model and reporting
 
@@ -131,6 +131,6 @@ Detailed decisions are documented in [`docs/data-quality-decisions.md`](docs/dat
 
 The development database used a local SQL Server instance. Update the Power Query server value in your own Power BI model before refreshing. The source workbook, database backup, credentials, local cache, and machine-specific settings are intentionally not included.
 
-**Current publication status:** Python profiling code, documentation, SQL validation checks, and dashboard preview assets are published. The complete SQL build pipeline and a verified, complete PBIP report package still need to be published.
+**Current publication status:** Python profiling code, documentation, SQL validation checks, and dashboard preview assets are published. The schema-only SQL deployment kit is published. The full data-load ETL pipeline and a verified, complete PBIP report package still need to be published.
 
 **Tools:** Python · Pandas · SQL Server · T-SQL · Data Warehousing · Star Schema · Power BI · DAX
