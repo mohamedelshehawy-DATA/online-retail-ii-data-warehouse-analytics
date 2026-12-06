@@ -65,7 +65,7 @@ Row counts observed in the development database:
 | `gold.DimCountry` | 44 (includes Unknown) |
 | `gold.DimTransactionCategory` | 6 |
 
-The repository contains read-only validation queries in [`sql/validation_checks.sql`](sql/validation_checks.sql) and a [schema-only SQL deployment kit](sql/OnlineRetailDW_Deployment_Kit.zip). The kit creates the database, six schemas, twelve exported tables, and seven analytical views in order. It creates empty structures only: it does **not** load data or provide the complete Bronze-to-Silver ETL pipeline. The historical development scripts still rely on pre-populated import/Silver objects and should not be treated as a clean-install ETL sequence. See [the reproducibility audit](docs/reproducibility-audit.md).
+The repository contains read-only validation queries in [`sql/validation_checks.sql`](sql/validation_checks.sql), a [schema-only SQL deployment kit](sql/OnlineRetailDW_Deployment_Kit.zip), and a separate [Bronze-to-Silver ETL package](sql/etl/README.md). The ZIP kit creates empty structures only; it does **not** import or transform data. The separately published ETL starts from a populated Bronze table and an existing Silver target. The historical development scripts still rely on pre-populated import/Silver objects and are not a clean-install sequence. See [the reproducibility audit](docs/reproducibility-audit.md).
 
 
 
