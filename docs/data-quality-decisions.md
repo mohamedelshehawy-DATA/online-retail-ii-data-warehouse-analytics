@@ -41,7 +41,7 @@ Missing descriptions are represented as `Unknown` in Silver, with a separate mis
 - Original StockCode values are retained in the transaction data.
 - A normalized StockCode is used for product identity matching.
 - Unit Price precision is preserved; ETL does not force two-decimal rounding.
-- Line Amount is calculated as Quantity × Price and stored at three-decimal precision.
+- Line Amount is calculated as Quantity × Price and stored as `DECIMAL(19,4)`.
 
 ### Transaction classification
 Records are separated into Sales Candidate, Cancellation Return Candidate, Operational Adjustment Candidate, Zero Price Transaction, Accounting Adjustment, and C Invoice Exception.
