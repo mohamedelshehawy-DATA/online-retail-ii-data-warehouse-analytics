@@ -139,3 +139,8 @@ The development database used a local SQL Server instance. Update the Power Quer
 ### SQL analytics improvements
 
 The first non-destructive analytics patch is available in [`sql/improvements/`](sql/improvements/): it aligns monthly sales with the Power BI merchandise definition and fixes MoM calculations across months with no sales. Run the patch and its read-only validation script against a test copy of `OnlineRetailDW` before applying it to your working database.
+
+
+### Customer and Country KPI alignment
+
+A second SQL patch now aligns the Executive KPI Summary, Customer Performance, and Country Performance views with the same `ProductRole = 'Merchandise'` filter used by the Power BI measures. Read the deployment order and validation instructions in [`sql/improvements/README.md`](sql/improvements/README.md).
