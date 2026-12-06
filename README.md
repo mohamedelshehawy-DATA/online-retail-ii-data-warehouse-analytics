@@ -83,7 +83,7 @@ The project owner ran the new view patches and shared these results from the exi
 
 The symmetric comparison queries returned **0 rows in both directions** for Customer Performance and Country Performance. The month-spine check returned **25 actual months, 25 expected months, and 0 missing months**, spanning December 2009 through December 2011.
 
-These are user-provided execution results from the existing development database, not an independently run clean-install test. The complete ETL rebuild and the separate MoM edge-case validation still remain open tasks.
+These are user-provided execution results from the existing development database, not an independently run clean-install test. The Bronze-to-Silver transformation is now published in `sql/etl/` and has been reconciled against the existing Silver table. A small isolated SQL Server test database also exercised initial load, insert, update, idempotent rerun, failure logging, and recovery. The ETL starts from a populated Bronze table and an existing Silver target; the full clean-install workflow, workbook import, Gold rebuild, and separate MoM edge-case validation remain open.
 
 ### 3. Power BI — Semantic model and reporting
 
@@ -156,7 +156,7 @@ Detailed decisions are documented in [`docs/data-quality-decisions.md`](docs/dat
 
 The development database used a local SQL Server instance. Update the Power Query server value in your own Power BI model before refreshing. The source workbook, database backup, credentials, local cache, and machine-specific settings are intentionally not included.
 
-**Current publication status:** Python profiling code, documentation, SQL validation checks, and dashboard preview assets are published. The schema-only SQL deployment kit and the first validated reporting-view patches are published. The complete data-load ETL pipeline and a verified, complete PBIP report package still need to be published.
+**Current publication status:** Python profiling code, documentation, SQL validation checks, dashboard preview assets, the schema-only SQL deployment kit, reporting-view patches, and the tested Bronze-to-Silver ETL procedure are published. The ETL requires a populated Bronze table and an existing Silver table; it does not import the workbook or rebuild Gold. A complete clean-install data pipeline and a verified, complete PBIP report package are not included yet.
 
 **Tools:** Python · Pandas · SQL Server · T-SQL · Data Warehousing · Star Schema · Power BI · DAX
 
