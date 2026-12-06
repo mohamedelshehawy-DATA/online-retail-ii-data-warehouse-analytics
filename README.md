@@ -67,6 +67,24 @@ Row counts observed in the development database:
 
 The repository contains read-only validation queries in [`sql/validation_checks.sql`](sql/validation_checks.sql) and a [schema-only SQL deployment kit](sql/OnlineRetailDW_Deployment_Kit.zip). The kit creates the database, six schemas, twelve exported tables, and seven analytical views in order. It creates empty structures only: it does **not** load data or provide the complete Bronze-to-Silver ETL pipeline. The historical development scripts still rely on pre-populated import/Silver objects and should not be treated as a clean-install ETL sequence. See [the reproducibility audit](docs/reproducibility-audit.md).
 
+
+
+#### SQL analytics validation — results reported from SSMS
+
+The project owner ran the new view patches and shared these results from the existing `OnlineRetailDW` database:
+
+| Check | Direct result | View result | Difference |
+|---|---:|---:|---:|
+| Merchandise sales amount | 19,689,901.3270 | 19,689,901.3270 | 0.0000 |
+| Sales orders | 39,583 | 39,583 | 0 |
+| Known sales customers | 5,862 | 5,862 | 0 |
+| Units sold | 11,188,701 | 11,188,701 | 0 |
+| Cancellation amount candidate | 988,234.5300 | 988,234.5300 | 0.0000 |
+
+The symmetric comparison queries returned **0 rows in both directions** for Customer Performance and Country Performance. The month-spine check returned **25 actual months, 25 expected months, and 0 missing months**, spanning December 2009 through December 2011.
+
+These are user-provided execution results from the existing development database, not an independently run clean-install test. The complete ETL rebuild and the separate MoM edge-case validation still remain open tasks.
+
 ### 3. Power BI — Semantic model and reporting
 
 The supplied semantic-model extract contains:
@@ -118,7 +136,14 @@ Detailed decisions are documented in [`docs/data-quality-decisions.md`](docs/dat
 │   └── requirements.txt
 ├── sql/
 │   ├── README.md
-│   └── validation_checks.sql
+│   ├── OnlineRetailDW_Deployment_Kit.zip
+│   ├── validation_checks.sql
+│   └── improvements/
+│       ├── 01_align_merchandise_sales_and_fix_mom.sql
+│       ├── 02_validate_merchandise_sales_and_mom.sql
+│       ├── 03_align_customer_country_kpis.sql
+│       ├── 04_validate_customer_country_kpis.sql
+│       └── README.md
 └── powerbi/
     ├── README.md
     ├── executive-overview.jpg
@@ -131,16 +156,16 @@ Detailed decisions are documented in [`docs/data-quality-decisions.md`](docs/dat
 
 The development database used a local SQL Server instance. Update the Power Query server value in your own Power BI model before refreshing. The source workbook, database backup, credentials, local cache, and machine-specific settings are intentionally not included.
 
-**Current publication status:** Python profiling code, documentation, SQL validation checks, and dashboard preview assets are published. The schema-only SQL deployment kit is published. The full data-load ETL pipeline and a verified, complete PBIP report package still need to be published.
+**Current publication status:** Python profiling code, documentation, SQL validation checks, and dashboard preview assets are published. The schema-only SQL deployment kit and the first validated reporting-view patches are published. The complete data-load ETL pipeline and a verified, complete PBIP report package still need to be published.
 
 **Tools:** Python · Pandas · SQL Server · T-SQL · Data Warehousing · Star Schema · Power BI · DAX
 
 
 ### SQL analytics improvements
 
-The first non-destructive analytics patch is available in [`sql/improvements/`](sql/improvements/): it aligns monthly sales with the Power BI merchandise definition and fixes MoM calculations across months with no sales. Run the patch and its read-only validation script against a test copy of `OnlineRetailDW` before applying it to your working database.
+The SQL analytics patches in [`sql/improvements/`](sql/improvements/) align monthly, executive, customer, and country reporting views to the Power BI merchandise definition. The shared SSMS results show successful sales/KPI reconciliation, zero customer/country comparison differences, and a complete 25-month calendar spine.
 
 
 ### Customer and Country KPI alignment
 
-A second SQL patch now aligns the Executive KPI Summary, Customer Performance, and Country Performance views with the same `ProductRole = 'Merchandise'` filter used by the Power BI measures. Read the deployment order and validation instructions in [`sql/improvements/README.md`](sql/improvements/README.md).
+The deployment order, validation evidence, and remaining limitations are recorded in [`sql/improvements/README.md`](sql/improvements/README.md).
