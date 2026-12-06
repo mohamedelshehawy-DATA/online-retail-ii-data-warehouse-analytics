@@ -134,3 +134,8 @@ The development database used a local SQL Server instance. Update the Power Quer
 **Current publication status:** Python profiling code, documentation, SQL validation checks, and dashboard preview assets are published. The schema-only SQL deployment kit is published. The full data-load ETL pipeline and a verified, complete PBIP report package still need to be published.
 
 **Tools:** Python · Pandas · SQL Server · T-SQL · Data Warehousing · Star Schema · Power BI · DAX
+
+
+### SQL analytics improvements
+
+The first non-destructive analytics patch is available in [`sql/improvements/`](sql/improvements/): it aligns monthly sales with the Power BI merchandise definition and fixes MoM calculations across months with no sales. Run the patch and its read-only validation script against a test copy of `OnlineRetailDW` before applying it to your working database.
