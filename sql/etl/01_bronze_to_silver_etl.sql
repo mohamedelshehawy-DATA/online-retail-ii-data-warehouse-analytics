@@ -11,7 +11,7 @@
     Behavior:
       - Deduplicates on all eight original source columns.
       - Keeps the lowest BronzeRowID in each exact-duplicate group.
-      - Replaces NULL/blank descriptions with 'Unknown' and sets a flag.
+      - Replaces NULL descriptions with 'Unknown' and sets a flag.
       - Applies the six validated transaction categories.
       - Derives LineAmount = Quantity * Price.
       - Supports dry-run (@ApplyChanges = 0) and apply (@ApplyChanges = 1).
