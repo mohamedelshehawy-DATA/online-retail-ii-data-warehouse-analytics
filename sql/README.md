@@ -62,3 +62,13 @@ Therefore, do not run the historical scripts against an empty database and assum
 ## Deployment and safety
 
 The development database used a local SQL Server instance. Configure your own server and database before using future ETL scripts. Never commit credentials, personal connection details, or production data.
+
+
+## SQL analytics improvements
+
+A first non-destructive patch is available in [`improvements/`](improvements/):
+
+- [`01_align_merchandise_sales_and_fix_mom.sql`](improvements/01_align_merchandise_sales_and_fix_mom.sql) aligns monthly merchandise totals with the Power BI ProductRole filter and fixes MoM comparisons when a month has no sales.
+- [`02_validate_merchandise_sales_and_mom.sql`](improvements/02_validate_merchandise_sales_and_mom.sql) checks total reconciliation, month continuity, and invalid growth rows.
+
+The patch changes only the definitions of `gold.vw_MonthlySales` and `gold.vw_MonthlySalesGrowth`. It does not change fact or dimension data. Test it against a restored copy of `OnlineRetailDW` before applying it to your working database.
