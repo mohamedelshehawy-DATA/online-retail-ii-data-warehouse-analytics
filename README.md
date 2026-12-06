@@ -138,6 +138,9 @@ Detailed decisions are documented in [`docs/data-quality-decisions.md`](docs/dat
 │   ├── README.md
 │   ├── OnlineRetailDW_Deployment_Kit.zip
 │   ├── validation_checks.sql
+│   ├── diagnostics/
+│   │   ├── 01_profile_bronze_silver_transformation.sql
+│   │   └── README.md
 │   ├── etl/
 │   │   ├── 01_bronze_to_silver_etl.sql
 │   │   ├── 02_validate_bronze_silver_etl.sql
