@@ -20,8 +20,22 @@ Test against a restored copy of `OnlineRetailDW` before applying any patch to th
 
 ## Validation
 
-The validation scripts reconcile the executive summary with a direct DAX-equivalent aggregate, compare customer/country views to independently grouped results, and check month continuity and growth behavior.
+### Results shared from the existing OnlineRetailDW database
+
+The project owner ran the patches in SSMS and provided these outputs:
+
+| Validation | Direct | View | Difference |
+|---|---:|---:|---:|
+| Merchandise sales amount | 19,689,901.3270 | 19,689,901.3270 | 0.0000 |
+| Sales orders | 39,583 | 39,583 | 0 |
+| Known sales customers | 5,862 | 5,862 | 0 |
+| Units sold | 11,188,701 | 11,188,701 | 0 |
+| Cancellation amount candidate | 988,234.5300 | 988,234.5300 | 0.0000 |
+
+The Customer Performance and Country Performance symmetric EXCEPT checks each returned 0 rows in both directions. The month-spine check returned 25 actual months, 25 expected months, and 0 missing months, from December 2009 through December 2011.
+
+The results above were supplied by the project owner from the existing development database. They are not a clean-install test. The separate MoM edge-case validation result should still be captured before calling every check complete.
 
 ## Scope and limitations
 
-These patches align reporting views; they do not implement the missing Bronze-to-Silver ETL transformation, reload data, or prove that the changes have run successfully on the developer's local SQL Server. Run the validation scripts on the database and retain the output as evidence.
+These patches align reporting views; they do not implement the missing Bronze-to-Silver ETL transformation or reload data. The existing-database reconciliation results are recorded above. A clean-install rebuild and a recorded MoM edge-case check remain outstanding.
