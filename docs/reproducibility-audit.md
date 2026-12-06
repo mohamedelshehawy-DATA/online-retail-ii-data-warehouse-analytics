@@ -62,16 +62,14 @@ This count describes only the archive supplied for review. It may not match a ne
 
 The two SVG files are portfolio previews, not live Power BI report exports.
 
-## 5. Work required for a reproducible public release
+## 5. Remaining work for full clean-install reproducibility
 
-1. Recover or recreate the exact Bronze-to-Silver transformation rules and SQL code.
-2. Produce a single ordered SQL deployment set that creates all schemas, tables, keys, dimensions, facts, and views from a clean database.
-3. Add row-count, duplicate, null-handling, and referential-integrity assertions to the deployment validation.
-4. Export the latest PBIP project and confirm that the intended visuals exist on all three report pages.
-5. Update README counts and screenshots from the final exported PBIP package.
+1. **Bronze-to-Silver transformation:** implemented and published in `sql/etl/`; reconciled against the existing Silver table and exercised with isolated synthetic SQL Server tests.
+2. **Full database deployment:** still requires one ordered process that imports the source workbook and creates/populates all schemas, dimensions, facts, and views from a clean database. The current deployment ZIP creates empty schema and view objects only.
+3. **End-to-end deployment assertions:** row-count, duplicate, null-handling, and referential-integrity checks must be integrated into the full clean-install process.
+4. **Power BI package:** export the latest PBIP project and confirm the intended visuals exist on all report pages. A complete PBIP source package is not currently published.
 
-Until those steps are complete, the repository should be described as a documented project with validation assets and dashboard previews—not as a one-click reproducible warehouse deployment.
-
+The repository is a documented portfolio project with Python source profiling, SQL warehouse assets, validated reporting-view patches, a tested Bronze-to-Silver ETL procedure, and dashboard previews. It is **not yet a one-click clean-install warehouse deployment**.
 
 ## 6. SQL analytics patch validation evidence
 
