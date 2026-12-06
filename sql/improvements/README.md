@@ -1,23 +1,27 @@
 # SQL Analytics Improvements
 
-This folder contains targeted, non-destructive fixes to the Gold analytical views.
+These scripts align Gold reporting views with the Power BI Merchandise filter and correct monthly trend calculations. They change view definitions only; no Bronze, Silver, or Gold table rows are modified.
 
 ## Deployment order
 
-1. Review `01_align_merchandise_sales_and_fix_mom.sql`.
-2. Run it in SSMS against the existing `OnlineRetailDW` database.
-3. Run `02_validate_merchandise_sales_and_mom.sql` and inspect every result set.
+1. Run `01_align_merchandise_sales_and_fix_mom.sql`.
+2. Run `02_validate_merchandise_sales_and_mom.sql`.
+3. Run `03_align_customer_country_kpis.sql`.
+4. Run `04_validate_customer_country_kpis.sql`.
 
-## What the patch fixes
+Test against a restored copy of `OnlineRetailDW` before applying any patch to the working database.
 
-- `gold.vw_MonthlySales` now filters `ProductRole = 'Merchandise'`, matching the product-role filter used by the Power BI measures for Gross Merchandise Sales, Sales Orders, Sold Quantity, and Known Sales Customers.
-- `gold.vw_MonthlySalesGrowth` now uses the continuous `gold.DimDate` month spine. A month without qualifying merchandise sales remains in the sequence with zero sales, so `LAG` cannot skip it and compare against a non-adjacent month.
-- Month-over-month growth remains NULL if either the current or previous month is not fully covered by the source date range, or if previous-month sales are zero.
+## What is corrected
 
-## Safety
+- Monthly Sales, Executive KPI Summary, Customer Performance, and Country Performance now scope merchandise sales/cancellations to `ProductRole = 'Merchandise'`, matching the DAX measure definitions.
+- MoM uses a continuous month spine from the date dimension, retaining months with no merchandise transactions so `LAG` cannot skip a calendar month.
+- Percentage growth is NULL when month coverage is partial or prior-month sales are zero.
+- Operational adjustment, zero-price, and accounting measures in the executive summary retain their category-based scope and are not silently filtered as merchandise.
 
-The patch changes only two view definitions. It does not alter, truncate, reload, or delete any Bronze, Silver, or Gold table data.
+## Validation
 
-## Scope
+The validation scripts reconcile the executive summary with a direct DAX-equivalent aggregate, compare customer/country views to independently grouped results, and check month continuity and growth behavior.
 
-This patch aligns the monthly merchandise trend and its MoM calculation. It does not claim to rebuild the ETL pipeline. The original source-to-Silver transformation logic is still a separate engineering task because the archived scripts supplied so far load an already-prepared Silver source rather than defining the complete transformation from Bronze.
+## Scope and limitations
+
+These patches align reporting views; they do not implement the missing Bronze-to-Silver ETL transformation, reload data, or prove that the changes have run successfully on the developer's local SQL Server. Run the validation scripts on the database and retain the output as evidence.
