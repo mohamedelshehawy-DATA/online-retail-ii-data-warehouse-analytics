@@ -86,3 +86,40 @@ The project owner subsequently ran the reporting-view patches against the existi
 - Month-spine validation returned **25 actual months**, **25 expected months**, and **0 missing months**, spanning **2009-12-01** to **2011-12-01**.
 
 These results provide reconciliation evidence for the existing development database. They are not proof of a clean-install rebuild. The separate MoM edge-case validation result has not yet been captured in the evidence supplied for this audit. The Bronze-to-Silver transformation and fully reproducible ETL pipeline remain open work.
+
+
+## 7. Bronze-to-Silver ETL validation evidence
+
+The project owner subsequently reconstructed the Bronze-to-Silver transformation in T-SQL and published the procedure under `sql/etl/`.
+
+### Existing development database
+
+The owner ran the candidate transformation against the existing `OnlineRetailDW` database and reported:
+
+| Check | Result |
+|---|---:|
+| Bronze rows | 1,067,371 |
+| Candidate rows | 1,033,036 |
+| Existing Silver rows | 1,033,036 |
+| Candidate keys missing in Silver | 0 |
+| Silver keys missing in candidate | 0 |
+| Matched-row value differences | 0 |
+| Unclassified rows | 0 |
+
+The owner also verified that all 34,335 removed Bronze rows belonged to exact-duplicate groups, no unique rows were removed, and no exact-duplicate groups remained in Silver. In every group, Silver retained the row with the lowest `BronzeRowID`. All 1,033,036 `LineAmount` values matched Quantity × Price. The 4,275 matched rows with missing descriptions were represented as `Unknown`, with zero other raw-column changes and zero missing-description flag mismatches.
+
+### Isolated synthetic SQL Server test database
+
+The owner exercised the procedure in a separate test database with synthetic records:
+
+- Initial load: 3 Bronze rows, including one exact duplicate, produced 2 Silver rows.
+- Incremental change: one source row was updated and one new source row inserted; the procedure updated 1 and inserted 1.
+- Idempotent rerun: 0 additional inserts and 0 updates.
+- Failure: an intentionally unclassified row produced error 51002; the run was logged as Failed and Silver remained unchanged.
+- Recovery: after removing the deliberately invalid test row, the procedure succeeded with 0 inserts and 0 updates.
+
+### Remaining deployment limits
+
+The ETL script starts from populated Bronze and an existing Silver table. It does not import the Excel workbook, build the full database from scratch, or rebuild Gold. The deployment kit remains schema-and-views-only. The full clean-install workflow and complete PBIP report package remain open tasks.
+
+All evidence above was supplied by the project owner from SSMS runs; this audit did not independently connect to the owner's SQL Server instance.
