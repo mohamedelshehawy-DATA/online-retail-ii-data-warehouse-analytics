@@ -55,3 +55,8 @@ The development database used a local SQL Server instance. Configure your own se
 ## Downloadable schema-only deployment kit
 
 [`OnlineRetailDW_Deployment_Kit.zip`](OnlineRetailDW_Deployment_Kit.zip) contains ordered scripts for database creation, schema creation, table DDL, and analytical view DDL. It creates empty objects only; it does not load source data or implement a complete Bronze-to-Silver ETL pipeline.
+
+
+## Downloadable schema-only deployment kit
+
+[`OnlineRetailDW_Deployment_Kit.zip`](OnlineRetailDW_Deployment_Kit.zip) contains ordered scripts for database creation, schema creation, table DDL, and analytical view DDL. It creates empty objects only; it does not load source data or implement a complete Bronze-to-Silver ETL pipeline.
