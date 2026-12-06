@@ -42,7 +42,7 @@ These counts were read from the existing development database; they are not gene
 
 The deployment kit creates empty database objects. Extract the ZIP and run the scripts in this order on a **test SQL Server instance**:
 
-1. `00_create_database.sql` — creates `OnlineRetailDW` using SQL Server default file locations.
+1. `00_create_database.sql` — creates `OnlineRetailDW` using SQL Server default data and log file locations.
 2. `01_create_schemas.sql` — creates the six exported schemas: `bronze`, `silver`, `gold`, `stg`, `dw`, and `ctl`.
 3. `02_create_tables.sql` — creates the 12 exported tables and their keys/constraints.
 4. `03_create_views.sql` — creates the seven exported Gold analytical views.
@@ -51,7 +51,7 @@ The deployment kit creates empty database objects. Extract the ZIP and run the s
 
 ## Historical development scripts — limitations
 
-The original archive contains `DWH_Retail.sql`, `DWH_Retail1.sql`, and `DWH_Retail2.sql`. They are retained in the review history but are not a clean-install sequence:
+The original archive contains `DWH_Retail.sql`, `DWH_Retail1.sql`, and `DWH_Retail2.sql`. They are not a clean-install sequence:
 
 - `DWH_Retail1.sql` creates Bronze, Silver, and Gold schemas and contains diagnostic queries.
 - `DWH_Retail2.sql` loads `bronze.OnlineRetailRaw` from the pre-existing, populated `dbo.Bronze_Import`; it does not implement the Bronze-to-Silver transformation.
