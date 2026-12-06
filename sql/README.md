@@ -36,7 +36,7 @@ These counts were read from the existing development database; they are not gene
 ## Available SQL assets
 
 - [`validation_checks.sql`](validation_checks.sql) contains read-only checks for Gold row counts, unresolved dimension keys, transaction-category distribution, and date coverage.
-- [`OnlineRetailDW_Deployment_Kit.zip`](OnlineRetailDW_Deployment_Kit.zip) contains ordered schema-and-view scripts.
+- [`OnlineRetailDW_Deployment_Kit.zip`](OnlineRetailDW_Deployment_Kit.zip) contains ordered schema-and-view scripts.\n- [`etl/`](etl/README.md) contains the tested Bronze-to-Silver procedure, audit logging, and read-only validation queries.
 
 ## Deployment kit — execution order
 
@@ -57,7 +57,7 @@ The original archive contains `DWH_Retail.sql`, `DWH_Retail1.sql`, and `DWH_Reta
 - `DWH_Retail2.sql` loads `bronze.OnlineRetailRaw` from the pre-existing, populated `dbo.Bronze_Import`; it does not implement the Bronze-to-Silver transformation.
 - `DWH_Retail.sql` loads staging from the pre-existing `dbo.silver_online_retail_II` and relies on populated `silver.OnlineRetailClean` and existing Gold dimensions. It also contains a duplicate view definition.
 
-Therefore, do not run the historical scripts against an empty database and assume they rebuild the project. The exact dependencies and gaps are recorded in [`docs/reproducibility-audit.md`](../docs/reproducibility-audit.md).
+Therefore, do not run the historical scripts against an empty database and assume they rebuild the project. A separately documented Bronze-to-Silver ETL is now available in [`etl/`](etl/README.md), but it assumes Bronze has already been populated and the Silver target table exists. The workbook import and complete Gold rebuild are still separate deployment tasks. The exact dependencies and gaps are recorded in [`docs/reproducibility-audit.md`](../docs/reproducibility-audit.md).
 
 ## Deployment and safety
 
@@ -83,3 +83,27 @@ The project owner shared the following results after running the patches against
 Customer and Country view comparisons returned 0 rows in each EXCEPT direction. The month-spine check returned 25 actual months, 25 expected months, and 0 missing months from December 2009 through December 2011.
 
 These results verify reconciliation on the existing database only. They do not prove that a clean database can be rebuilt from the published scripts, and the separate MoM edge-case result has not yet been recorded here.
+
+
+## Bronze-to-Silver ETL
+
+The tested implementation is in [`etl/01_bronze_to_silver_etl.sql`](etl/01_bronze_to_silver_etl.sql). Install it only after the Bronze and Silver tables exist. Start with `@ApplyChanges = 0`; review candidate counts and differences; then use `@ApplyChanges = 1` only after reviewing the dry-run. It logs each valid run in `audit.ETLRunLog`.
+
+The project owner validated the full transformation against the existing database:
+
+| Check | Result |
+|---|---:|
+| Bronze rows | 1,067,371 |
+| Silver candidate rows | 1,033,036 |
+| Existing Silver rows | 1,033,036 |
+| Candidate rows missing in Silver | 0 |
+| Silver rows missing in candidate | 0 |
+| Value mismatches | 0 |
+| Unclassified rows | 0 |
+| Excess exact duplicates removed | 34,335 |
+
+An isolated synthetic database additionally exercised initial loading, one insert, one update, an idempotent rerun, a deliberately unclassified record, failed-run logging, and successful recovery.
+
+The procedure does not delete rows from Silver when their source keys are absent from the candidate. Such records are counted in `RowsOnlyInSilver` for explicit review. This avoids silently applying a destructive deletion policy.
+
+These are owner-provided SSMS execution results, not an independently run clean-install test. The procedure does not import the Excel workbook or rebuild the Gold layer.
