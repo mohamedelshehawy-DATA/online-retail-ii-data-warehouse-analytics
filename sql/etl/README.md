@@ -54,7 +54,7 @@ Do not run concurrent executions of this procedure. Schedule one run at a time.
 
 1. Exact duplicates are identified using all eight original source columns: Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID, and Country.
 2. The first row by ascending `BronzeRowID` is retained.
-3. NULL or blank descriptions become `Unknown`; `DescriptionWasMissing` is set to 1.
+3. NULL descriptions become `Unknown`; `DescriptionWasMissing` is set to 1. Blank-only descriptions are not transformed by the current procedure because that behavior was not established by the full-table reconciliation.
 4. Transaction categories are assigned using the validated project rules:
    - Accounting Adjustment
    - C Invoice Exception
