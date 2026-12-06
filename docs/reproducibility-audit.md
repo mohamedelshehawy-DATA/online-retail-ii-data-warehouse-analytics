@@ -85,7 +85,7 @@ The project owner subsequently ran the reporting-view patches against the existi
 - Customer Performance and Country Performance symmetric `EXCEPT` comparisons each returned **0 rows in both directions**.
 - Month-spine validation returned **25 actual months**, **25 expected months**, and **0 missing months**, spanning **2009-12-01** to **2011-12-01**.
 
-These results provide reconciliation evidence for the existing development database. They are not proof of a clean-install rebuild. The separate MoM edge-case validation result has not yet been captured in the evidence supplied for this audit. The Bronze-to-Silver transformation and fully reproducible ETL pipeline remain open work.
+These results provide reconciliation evidence for the existing development database. They are not proof of a clean-install rebuild. The separate MoM edge-case validation result has not yet been captured in the evidence supplied for this audit. The Bronze-to-Silver transformation is now separately implemented and validated, but the full clean-install pipeline remains open.
 
 
 ## 7. Bronze-to-Silver ETL validation evidence
