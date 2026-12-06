@@ -66,14 +66,20 @@ The development database used a local SQL Server instance. Configure your own se
 
 ## SQL analytics improvements
 
-A first non-destructive patch is available in [`improvements/`](improvements/):
+See [`improvements/README.md`](improvements/README.md) for the four-script sequence. The patches update only Gold view definitions; they do not modify rows in Bronze, Silver, or Gold tables.
 
-- [`01_align_merchandise_sales_and_fix_mom.sql`](improvements/01_align_merchandise_sales_and_fix_mom.sql) aligns monthly merchandise totals with the Power BI ProductRole filter and fixes MoM comparisons when a month has no sales.
-- [`02_validate_merchandise_sales_and_mom.sql`](improvements/02_validate_merchandise_sales_and_mom.sql) checks total reconciliation, month continuity, and invalid growth rows.
+### Validation evidence received from SSMS
 
-The patch changes only the definitions of `gold.vw_MonthlySales` and `gold.vw_MonthlySalesGrowth`. It does not change fact or dimension data. Test it against a restored copy of `OnlineRetailDW` before applying it to your working database.
+The project owner shared the following results after running the patches against the existing development database:
 
+| Measure | Direct | View | Difference |
+|---|---:|---:|---:|
+| Merchandise sales | 19,689,901.3270 | 19,689,901.3270 | 0.0000 |
+| Sales orders | 39,583 | 39,583 | 0 |
+| Known sales customers | 5,862 | 5,862 | 0 |
+| Units sold | 11,188,701 | 11,188,701 | 0 |
+| Cancellation amount candidate | 988,234.5300 | 988,234.5300 | 0.0000 |
 
-## SQL analytics improvements
+Customer and Country view comparisons returned 0 rows in each EXCEPT direction. The month-spine check returned 25 actual months, 25 expected months, and 0 missing months from December 2009 through December 2011.
 
-See [`improvements/README.md`](improvements/README.md) for the targeted reporting fixes and deployment order. All patches replace Gold view definitions only and should be tested on a restored database copy first.
+These results verify reconciliation on the existing database only. They do not prove that a clean database can be rebuilt from the published scripts, and the separate MoM edge-case result has not yet been recorded here.
