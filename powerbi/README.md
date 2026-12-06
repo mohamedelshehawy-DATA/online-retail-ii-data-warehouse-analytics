@@ -1,16 +1,11 @@
-# Power BI Report
+# Power BI — Semantic Model & Report
 
-The report is authored as a Power BI Project (PBIP) using a PBIR report definition and a TMDL semantic model.
-
-## Report pages
-
-1. **Executive Overview** — headline merchandise KPIs, monthly trend, growth indicators, cancellation-candidate context, and report notes.
-2. **Product Performance** — product sales, quantities, contribution, and cancellation-candidate analysis.
-3. **Customer & Country Analysis** — identified-customer and country-level performance.
+The project uses a Power BI semantic model over the Gold warehouse and a PBIR report definition.
 
 ## Semantic model
 
-The model contains the Gold fact table and five dimensions:
+The supplied model extract contains these tables:
+
 - `gold FactRetailTransaction`
 - `gold DimProduct`
 - `gold DimCustomer`
@@ -18,24 +13,41 @@ The model contains the Gold fact table and five dimensions:
 - `gold DimCountry`
 - `gold DimTransactionCategory`
 
+It defines **5 relationships**, connecting the fact table to each dimension, and **21 DAX measures**.
+
 ## DAX measure groups
 
-The model includes measures for:
-- Gross merchandise sales, sales orders, sold quantity, known customers, and average order value
+The supplied TMDL model defines measures for:
+
+- Gross merchandise sales, sales orders, sold quantity, known sales customers, and average order value
 - Cancellation-candidate quantity, amount, ratios, and invoice counts
 - Net merchandise sales candidate
-- Previous-month, month-over-month, previous-year, and year-over-year metrics
-- Product sales contribution
-- Shipping/service, manual adjustment, accounting adjustment, operational adjustment, and zero-price transaction lines
-- Top 10 product/customer ranking measures
+- Previous-month sales, MoM growth, previous-year sales, and YoY growth
+- Sales contribution
+- Shipping/service, manual adjustment, accounting adjustment, operational adjustment, and zero-price transaction analysis
 
-## Important interpretation notes
+## PBIR report extract audit
+
+The report archive supplied for review defines three pages:
+
+1. Executive Overview
+2. Product Performance
+3. Customer & Country Analysis
+
+In that specific archive, 19 visual definition files are present under Executive Overview. The other two page definitions are present but their `visuals` folders contain no visual JSON files. This may be an older or incomplete export compared with a more recent local report.
+
+The repository currently does not contain a complete PBIP report/semantic-model package. It contains a screenshot and static dashboard preview assets only. Do not treat the preview SVGs as interactive Power BI report pages.
+
+## Interpretation notes
 
 - Cancellation metrics represent candidate transactions, not confirmed returns.
 - Customer counts exclude the Unknown customer member.
 - December 2011 is partial because the source ends on December 9, 2011.
-- The PBIP model uses a local SQL Server data source during development. Update the Power Query `Sql.Database` server value to your own instance before refreshing.
+- The development model uses a local SQL Server data source. Update the Power Query `Sql.Database` server value to your own instance before refreshing.
 
-## Opening the report
+## Next steps before publishing the PBIP project
 
-Open the `.pbip` file in Power BI Desktop. Local semantic-model cache and machine-specific settings are intentionally excluded from source control. A successful open does not guarantee that the SQL Server connection is available on another machine.
+1. Export the latest PBIP project from Power BI Desktop.
+2. Confirm that all intended visuals are present on all three pages.
+3. Verify that the export includes the report definition and semantic-model TMDL files.
+4. Remove local cache and machine-specific settings before committing the project package.
